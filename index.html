@@ -118,6 +118,10 @@
       transition: background 0.15s;
     }
 
+    .dropdown-content button:last-child {
+      border-bottom: none;
+    }
+
     .dropdown-content button:hover {
       background-color: #e2e8f0;
       font-weight: 600;
@@ -233,9 +237,9 @@
   <script>
     // =========================================================================
     // HOW TO ADD MORE PROJECTS:
-    // Simply copy and paste a new { name: "...", url: "..." } block into the
-    // array below. You can paste standard Code.org share links—the script
-    // will automatically convert them so the phone simulator displays properly!
+    // Copy and paste a new { name: "...", url: "..." } block into the array
+    // below. Every project in this list automatically appears in the top
+    // "Projects" hover menu and works with the Previous/Next buttons.
     // =========================================================================
     const projects = [
       {
@@ -250,11 +254,6 @@
         name: "Digital Design",
         url: "https://studio.code.org/projects/applab/650aa246-e35c-4197-9aca-4e14c261fee6/embed"
       }
-      // PASTE NEW LINKS BELOW THIS LINE (Example commented out):
-      // {
-      //   name: "Project 2",
-      //   url: "https://code.org"
-      // },
     ];
     // =========================================================================
 
@@ -264,16 +263,16 @@
     const titleEl = document.getElementById("project-title");
     const counterEl = document.getElementById("project-counter");
 
-    // Automatically converts normal Code.org share URLs into /embed URLs for the phone frame
+    // Automatically converts standard Code.org share URLs into /embed URLs
     function formatCodeOrgUrl(rawUrl) {
-      let cleanUrl = rawUrl.trim().replace(/\/+$/, ""); // Remove trailing slashes
+      let cleanUrl = rawUrl.trim().replace(/\/+$/, "");
       if (!cleanUrl.endsWith("/embed") && !cleanUrl.includes("/embed?")) {
         cleanUrl += "/embed";
       }
       return cleanUrl;
     }
 
-    // Build the hover dropdown list
+    // Build the hover dropdown list on the top bar
     function renderMenu() {
       menuContainer.innerHTML = "";
       projects.forEach((project, index) => {
