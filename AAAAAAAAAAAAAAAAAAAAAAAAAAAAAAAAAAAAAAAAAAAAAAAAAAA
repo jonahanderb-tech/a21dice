@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jonah's Projects</title>
+  <link rel="icon" type="image/jpeg" href="https://hips.hearstapps.com/hmg-prod/images/red-fresh-apple-isolated-on-white-background-royalty-free-image-1627314996.jpg?crop=1.00xw:0.923xh;0,0.0486xh">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f9;
+      color: #222;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background-color: #1e293b;
+      color: #fff;
+      padding: 0 2rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
+      padding: 2px;
+    }
+
+    /* Dropdown Menu */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+
+    .dropdown {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .dropdown-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .dropdown:hover .dropdown-btn {
+      background-color: #334155;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 64px;
+      right: 0;
+      background-color: #fff;
+      min-width: 220px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      border-radius: 0 0 8px 8px;
+      overflow: hidden;
+      z-index: 200;
+    }
+
+    /* Show dropdown when hovering over "Projects" */
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .dropdown-content button {
+      width: 100%;
+      padding: 12px 16px;
+      text-align: left;
+      background: none;
+      border: none;
+      border-bottom: 1px solid #f1f5f9;
+      color: #1e293b;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .dropdown-content button:hover {
+      background-color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .dropdown-content button.active {
+      background-color: #eff6ff;
+      color: #2563eb;
+      font-weight: 600;
+    }
+
+    /* Main Showcase Area */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    .project-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .project-header h1 {
+      font-size: 1.75rem;
+      color: #0f172a;
+      margin-bottom: 0.4rem;
+    }
+
+    .project-header p {
+      color: #64748b;
+      font-size: 0.95rem;
+    }
+
+    /* Code.org App Lab Phone Frame Container */
+    .phone-wrapper {
+      background: #fff;
+      padding: 16px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      display: inline-block;
+    }
+
+    iframe {
+      border: none;
+      border-radius: 8px;
+      display: block;
+    }
+
+    /* Quick Next/Prev Controls */
+    .controls {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 1rem;
+    }
+
+    .controls button {
+      padding: 0.6rem 1.2rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      background-color: #1e293b;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .controls button:hover {
+      background-color: #334155;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="brand">
+      <img src="https://hips.hearstapps.com/hmg-prod/images/red-fresh-apple-isolated-on-white-background-royalty-free-image-1627314996.jpg?crop=1.00xw:0.923xh;0,0.0486xh" alt="Apple Logo">
+      <span>Jonah's Projects</span>
+    </div>
+
+    <div class="nav-links">
+      <div class="dropdown">
+        <button class="dropdown-btn">Projects ▾</button>
+        <!-- Project buttons are automatically generated here from the list below -->
+        <div class="dropdown-content" id="project-menu"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Display -->
+  <main>
+    <div class="project-header">
+      <h1 id="project-title">Loading Project...</h1>
+      <p id="project-counter"></p>
+    </div>
+
+    <!-- Code.org Phone Simulator Frame -->
+    <div class="phone-wrapper">
+      <iframe id="codeorg-frame" width="392" height="620" src=""></iframe>
+    </div>
+
+    <div class="controls">
+      <button onclick="changeProject(-1)">← Previous</button>
+      <button onclick="changeProject(1)">Next →</button>
+    </div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // HOW TO ADD MORE PROJECTS:
+    // Simply copy and paste a new { name: "...", url: "..." } block into the
+    // array below. You can paste standard Code.org share links—the script
+    // will automatically convert them so the phone simulator displays properly!
+    // =========================================================================
+    const projects = [
+      {
+        name: "Onnetions",
+        url: "https://studio.code.org/projects/applab/b92zj1q2-Tjz9-2EOF-I699-E98IjOF2jTO1/embed?nosource"
+      },
+	  {
+		name: "Magi Ate All"
+	  }
+      // PASTE NEW LINKS BELOW THIS LINE (Example commented out):
+      // {
+      //   name: "Project 2",
+      //   url: "https://code.org"
+      // },
+    ];
+    // =========================================================================
+
+    let currentIndex = 0;
+    const menuContainer = document.getElementById("project-menu");
+    const frame = document.getElementById("codeorg-frame");
+    const titleEl = document.getElementById("project-title");
+    const counterEl = document.getElementById("project-counter");
+
+    // Automatically converts normal Code.org share URLs into /embed URLs for the phone frame
+    function formatCodeOrgUrl(rawUrl) {
+      let cleanUrl = rawUrl.trim().replace(/\/+$/, ""); // Remove trailing slashes
+      if (!cleanUrl.endsWith("/embed")) {
+        cleanUrl += "/embed";
+      }
+      return cleanUrl;
+    }
+
+    // Build the hover dropdown list
+    function renderMenu() {
+      menuContainer.innerHTML = "";
+      projects.forEach((project, index) => {
+        const btn = document.createElement("button");
+        btn.textContent = project.name;
+        if (index === currentIndex) {
+          btn.classList.add("active");
+        }
+        btn.onclick = () => loadProject(index);
+        menuContainer.appendChild(btn);
+      });
+    }
+
+    // Load a specific project into the phone frame
+    function loadProject(index) {
+      currentIndex = index;
+      const current = projects[currentIndex];
+      titleEl.textContent = current.name;
+      counterEl.textContent = `App ${currentIndex + 1} of ${projects.length}`;
+      frame.src = formatCodeOrgUrl(current.url);
+      renderMenu();
+    }
+
+    // Cycle forward or backward through projects
+    function changeProject(step) {
+      currentIndex = (currentIndex + step + projects.length) % projects.length;
+      loadProject(currentIndex);
+    }
+
+    // Initialize with the first project
+    loadProject(0);
+  </script>
+
+</body>
+</html>
