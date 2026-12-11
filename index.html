@@ -242,9 +242,14 @@
         name: "Onnetions",
         url: "https://studio.code.org/projects/applab/b92zj1q2-Tjz9-2EOF-I699-E98IjOF2jTO1/embed?nosource"
       },
-	  {
-		name: "Magi Ate All"
-	  }
+      {
+        name: "Magi Ate All",
+        url: "https://studio.code.org/projects/applab/qFN8NNI9-OOEN-28EF-9z2z-68EzOEEvO2Ov/embed?nosource"
+      },
+      {
+        name: "Digital Design",
+        url: "https://studio.code.org/projects/applab/650aa246-e35c-4197-9aca-4e14c261fee6/embed"
+      }
       // PASTE NEW LINKS BELOW THIS LINE (Example commented out):
       // {
       //   name: "Project 2",
@@ -262,7 +267,7 @@
     // Automatically converts normal Code.org share URLs into /embed URLs for the phone frame
     function formatCodeOrgUrl(rawUrl) {
       let cleanUrl = rawUrl.trim().replace(/\/+$/, ""); // Remove trailing slashes
-      if (!cleanUrl.endsWith("/embed")) {
+      if (!cleanUrl.endsWith("/embed") && !cleanUrl.includes("/embed?")) {
         cleanUrl += "/embed";
       }
       return cleanUrl;
